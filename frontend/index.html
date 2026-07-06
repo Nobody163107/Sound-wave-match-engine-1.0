@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sound Wave Match Engine</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎵 Sound Wave Match Engine</h1>
+        <p>Identify songs using acoustic fingerprints.</p>
+
+        <input type="file" id="audioInput" accept="audio/*">
+
+        <button id="identifyBtn">
+            Identify Song
+        </button>
+
+        <div id="loading" class="hidden">
+            Searching...
+        </div>
+
+        <div id="result" class="hidden">
+
+            <h2>Result</h2>
+
+            <p id="songTitle"></p>
+
+            <p id="artist"></p>
+
+            <p id="score"></p>
+
+        </div>
+
+    </div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -3,9 +3,16 @@ import shutil
 from fastapi import FastAPI
 from fastapi import UploadFile, File, HTTPException
 from src.search import identify_song
+from fastapi.middleware.cors import CORSMiddleware
 from src.database import get_db_conn
 app = FastAPI(title="SoundWave Matching Engine", version="1.0.0")
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/")
 async def message(): 
