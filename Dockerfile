@@ -2,6 +2,10 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
+RUN apt-get update && \
+    apt-get install -y ffmpeg && \
+    rm -rf /var/lib/apt/lists/*
+
 COPY requirements.txt . 
 # no cache directory command argument doesnt create a cache which pip normally creates, it makes the image smalelr. 
 RUN pip install --no-cache-dir -r requirements.txt
