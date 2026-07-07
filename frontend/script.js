@@ -123,7 +123,7 @@ async function identify(file){
     formData.append("file",file);
 
     try{
-
+        console.log("Uploading..")
         const response = await fetch(API,{
 
             method:"POST",
@@ -131,7 +131,7 @@ async function identify(file){
             body:formData
 
         });
-
+        console.log(response.status)
         const data = await response.json();
         console.log(data);
         if(data.status!=="success"){
