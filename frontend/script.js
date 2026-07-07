@@ -1,49 +1,176 @@
-const identifyBtn=document.getElementById("identifyBtn");
+const identifyBtn = document.getElementById("identifyBtn");
+const recordBtn = document.getElementById("recordBtn");
 
-const audioInput=document.getElementById("audioInput");
+const audioInput = document.getElementById("audioInput");
 
-const loading=document.getElementById("loading");
+const loading = document.getElementById("loading");
+const result = document.getElementById("result");
 
-const result=document.getElementById("result");
+const songTitle = document.getElementById("songTitle");
+const artist = document.getElementById("artist");
+const score = document.getElementById("score");
 
-identifyBtn.addEventListener("click",async()=>{
+const API =
+"https://sound-wave-match-engine-10-production.up.railway.app/identify";
+
+
+// ======================================================
+// Upload existing file
+// ======================================================
+
+identifyBtn.addEventListener("click", async () => {
 
     if(audioInput.files.length===0){
 
-        alert("Please choose an audio file.");
+        alert("Choose an audio file.");
 
         return;
+
     }
+
+    await identify(audioInput.files[0]);
+
+});
+
+
+// ======================================================
+// Microphone Recording
+// ======================================================
+
+let recorder;
+
+let chunks=[];
+
+let recording=false;
+
+let stream;
+
+recordBtn.addEventListener("click",async()=>{
+
+    if(!recording){
+
+        stream = await navigator.mediaDevices.getUserMedia({
+            audio:true
+        });
+
+        recorder = new MediaRecorder(stream);
+
+        chunks=[];
+
+        recorder.ondataavailable=(e)=>{
+
+            chunks.push(e.data);
+
+        };
+
+        recorder.onstop = async ()=>{
+
+            const blob = new Blob(chunks,{
+                type:"audio/webm"
+            });
+
+            const file = new File(
+                [blob],
+                "recording.webm",
+                {
+                    type:blob.type
+                }
+            );
+
+            await identify(file);
+
+            stream.getTracks().forEach(track=>track.stop());
+
+        };
+
+        recorder.start();
+
+        recording=true;
+
+        recordBtn.innerText="⏹ Stop Recording";
+
+    }
+
+    else{
+
+        recorder.stop();
+
+        recording=false;
+
+        recordBtn.innerText="🎤 Record Audio";
+
+    }
+
+});
+
+
+// ======================================================
+// Common Identification Function
+// ======================================================
+
+async function identify(file){
 
     loading.classList.remove("hidden");
 
     result.classList.add("hidden");
 
-    const formData=new FormData();
+    identifyBtn.disabled=true;
 
-    formData.append("file",audioInput.files[0]);
+    recordBtn.disabled=true;
 
-    const response=await fetch("https://sound-wave-match-engine-10-production.up.railway.app/identify",{
+    const formData = new FormData();
 
-        method:"POST",
+    formData.append("file",file);
 
-        body:formData
+    try{
 
-    });
+        const response = await fetch(API,{
 
-    const data=await response.json();
+            method:"POST",
 
-    loading.classList.add("hidden");
+            body:formData
 
-    result.classList.remove("hidden");
+        });
 
-    document.getElementById("songTitle").innerText=
-        "Title : "+data.song.title;
+        const data = await response.json();
 
-    document.getElementById("artist").innerText=
-        "Artist : "+data.song.aritist;
+        if(data.status!=="success"){
 
-    document.getElementById("score").innerText=
-        "Score : "+data.song.match_score;
+            alert("No match found.");
 
-});
+            return;
+
+        }
+
+        songTitle.innerText =
+            data.song.title;
+
+        artist.innerText =
+            "👤 "+data.song.artist;
+
+        score.innerText =
+            "⭐ Match Score : "+data.song.match_score;
+
+        result.classList.remove("hidden");
+
+    }
+
+    catch(err){
+
+        console.error(err);
+
+        alert("Something went wrong.");
+
+    }
+
+    finally{
+
+        loading.classList.add("hidden");
+
+        identifyBtn.disabled=false;
+
+        recordBtn.disabled=false;
+
+    }
+
+}

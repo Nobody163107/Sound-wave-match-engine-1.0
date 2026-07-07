@@ -1,91 +1,261 @@
+
+
+
+
+/* ------------------------ */
+/* RESET */
+/* ------------------------ */
+
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Arial, Helvetica, sans-serif;
 }
+
+/* ------------------------ */
+/* BODY */
+/* ------------------------ */
 
 body{
 
-    background:#121212;
-    color:white;
+    min-height:100vh;
 
     display:flex;
 
     justify-content:center;
+
     align-items:center;
 
-    height:100vh;
+    background:linear-gradient(135deg,#111827,#0f172a,#000000);
+
+    font-family:'Poppins',sans-serif;
+
+    color:white;
+
 }
+
+/* ------------------------ */
+/* MAIN CARD */
+/* ------------------------ */
 
 .container{
 
-    width:450px;
+    width:520px;
 
-    background:#1e1e1e;
-
-    border-radius:16px;
-
-    padding:30px;
+    padding:40px;
 
     text-align:center;
 
-    box-shadow:0 0 20px rgba(0,0,0,0.4);
+    border-radius:24px;
+
+    background:rgba(30,30,30,.82);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:0 20px 60px rgba(0,0,0,.55);
 
 }
 
+/* ------------------------ */
+/* HEADINGS */
+/* ------------------------ */
+
 h1{
+
+    font-size:2.7rem;
 
     margin-bottom:15px;
 
 }
 
-p{
+.subtitle{
 
-    margin-bottom:20px;
+    color:#bdbdbd;
+
+    margin-bottom:30px;
+
+    font-size:1rem;
+
+}
+
+h2{
+
+    margin-top:30px;
+
+    margin-bottom:15px;
+
+    font-size:2rem;
 
 }
 
-input{
+h3{
 
-    margin:20px 0;
+    font-size:1.6rem;
+
+    margin-bottom:10px;
 
 }
+
+/* ------------------------ */
+/* UPLOAD */
+/* ------------------------ */
+
+.upload-box{
+
+    margin:30px 0;
+
+}
+
+input[type=file]{
+
+    color:white;
+
+}
+
+/* ------------------------ */
+/* BUTTONS */
+/* ------------------------ */
 
 button{
 
     width:100%;
 
-    padding:12px;
+    padding:15px;
 
     border:none;
 
-    border-radius:10px;
+    border-radius:14px;
 
-    background:#1db954;
+    font-size:1rem;
 
-    color:white;
+    font-weight:600;
 
     cursor:pointer;
 
-    font-size:16px;
+    transition:.25s;
+
+    margin-top:18px;
 
 }
 
-button:hover{
+/* Identify */
 
-    background:#18a44b;
+#identifyBtn{
+
+    background:#1DB954;
+
+    color:white;
 
 }
+
+#identifyBtn:hover{
+
+    background:#18a34a;
+
+    transform:translateY(-2px);
+
+}
+
+/* Record */
+
+#recordBtn{
+
+    background:#7C3AED;
+
+    color:white;
+
+}
+
+#recordBtn:hover{
+
+    background:#6D28D9;
+
+    transform:translateY(-2px);
+
+}
+
+button:disabled{
+
+    opacity:.7;
+
+    cursor:not-allowed;
+
+}
+
+/* ------------------------ */
+/* LOADING */
+/* ------------------------ */
+
+#loading{
+
+    margin-top:30px;
+
+}
+
+.spinner{
+
+    width:42px;
+
+    height:42px;
+
+    margin:auto;
+
+    border:5px solid #444;
+
+    border-top:5px solid #1DB954;
+
+    border-radius:50%;
+
+    animation:spin 1s linear infinite;
+
+}
+
+@keyframes spin{
+
+    0%{
+
+        transform:rotate(0deg);
+
+    }
+
+    100%{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+/* ------------------------ */
+/* RESULT */
+/* ------------------------ */
+
+.result-card{
+
+    margin-top:20px;
+
+    padding:20px;
+
+    border-radius:16px;
+
+    background:#2a2a2a;
+
+}
+
+.result-card p{
+
+    margin:12px 0;
+
+    font-size:1.1rem;
+
+}
+
+/* ------------------------ */
+/* HIDDEN */
+/* ------------------------ */
 
 .hidden{
 
     display:none;
-
-}
-
-#result{
-
-    margin-top:25px;
 
 }

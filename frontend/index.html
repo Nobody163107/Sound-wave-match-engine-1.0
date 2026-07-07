@@ -4,40 +4,61 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sound Wave Match Engine</title>
-
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
+
+
+
 
 <body>
 
     <div class="container">
 
         <h1>🎵 Sound Wave Match Engine</h1>
-        <p>Identify songs using acoustic fingerprints.</p>
 
-        <input type="file" id="audioInput" accept="audio/*">
+<p class="subtitle">
+    Identify songs using acoustic fingerprints.
+</p>
 
-        <button id="identifyBtn">
-            Identify Song
-        </button>
+<div class="upload-box">
 
-        <div id="loading" class="hidden">
-            Searching...
-        </div>
+    <input type="file"
+           id="audioInput"
+           accept="audio/*">
 
-        <div id="result" class="hidden">
+</div>
 
-            <h2>Result</h2>
+<button id="identifyBtn">
+    🔍 Identify Song
+</button>
 
-            <p id="songTitle"></p>
+<button id="recordBtn">
+    🎤 Record Audio
+</button>
 
-            <p id="artist"></p>
+<div id="loading" class="hidden">
+    <div class="spinner"></div>
+    <p>Listening...</p>
+</div>
 
-            <p id="score"></p>
+<div id="result" class="hidden">
 
-        </div>
+    <h2>🎵 Match Found</h2>
+
+    <div class="result-card">
+
+        <h3 id="songTitle"></h3>
+
+        <p id="artist"></p>
+
+        <p id="score"></p>
 
     </div>
+
+</div>
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/recorder-js@1.0.7/dist/recorder.min.js"></script>
 
 <script src="script.js"></script>
 

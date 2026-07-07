@@ -1,5 +1,6 @@
 import os
 import shutil
+from pydub import AudioSegment
 from fastapi import FastAPI
 from fastapi import UploadFile, File, HTTPException
 from src.search import identify_song
@@ -27,26 +28,44 @@ async def identify_audio(file: UploadFile = File(...)):
     processes through the DSP pipeline and returns the top result
     """
     # extensions allowed
-    ext = [".mp3", ]
+    ext = [
+    ".mp3",
+    ".wav",
+    ".webm"
+]
     file_ext = os.path.splitext(file.filename)[1].lower()
     
-    if file_ext not in ext and file.filename != "blob": 
-        # sometimes raw buffer is names as blo
-        pass
-    
+    if file_ext not in ext and file.filename != "blob":
+        raise HTTPException(
+            status_code=400,
+            detail="Unsupported audio format."
+        )
     
     temp_dir = "data/temp"
     os.makedirs(temp_dir, exist_ok=True)
     
     temp_file = os.path.join(temp_dir, file.filename)
+    wav_file = temp_file
     
     try: 
             
 
         with open(temp_file, "wb") as buffer: 
             shutil.copyfileobj(file.file, buffer)
+        if file_ext == ".webm":
 
-        result = identify_song(temp_file)
+            wav_file = temp_file.replace(".webm", ".wav")
+
+            AudioSegment.from_file(temp_file).export(
+                wav_file,
+                format="wav"
+            )
+        result = identify_song(wav_file)
+        if not result: 
+            return {
+                "status": "404 not foound", 
+                "Detail" : "Such a song doesnt exist"
+            }
         song_id, score = result
         conn = get_db_conn()
         cursor = conn.cursor()
@@ -59,18 +78,13 @@ async def identify_audio(file: UploadFile = File(...)):
         title, artist = row
         conn.close()
 
-        if not result: 
-            return {
-                "status": "404 not foound", 
-                "Detail" : "Such a song doesnt exist"
-            }
 
         return {
             "status": "success",
             "song": {
                 "id": song_id, 
                 "title": title,
-                "aritist": artist,
+                "artist": artist,
                 "match_score": score
                 
             } 
@@ -78,9 +92,11 @@ async def identify_audio(file: UploadFile = File(...)):
     except Exception as e:
         print(f"Error occured : {e}")
     finally: 
-        if os.path.exists(temp_file):
-            os.remove(temp_file)
-            
+        for f in [temp_file, wav_file]:
+
+             if os.path.exists(f):
+
+                    os.remove(f)
 @app.post("/health")
 async def health_check():
     """Simple ping check to make sure the app is running. """

@@ -7,3 +7,5 @@ librosa
 soundfile
 scikit-learn
 python-multipart
+ffmpeg
+pydub
