@@ -91,6 +91,12 @@ async def identify_audio(file: UploadFile = File(...)):
 }   
     except Exception as e:
         print(f"Error occured : {e}")
+        
+
+        raise HTTPException(
+            status_code=500,
+            detail=str(e)
+        )
     finally: 
         for f in [temp_file, wav_file]:
 

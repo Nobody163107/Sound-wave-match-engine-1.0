@@ -133,7 +133,7 @@ async function identify(file){
         });
 
         const data = await response.json();
-
+        console.log(data);
         if(data.status!=="success"){
 
             alert("No match found.");
