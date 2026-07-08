@@ -72,7 +72,12 @@ def identify_song(file_path):
 
     print(f"Constellation map generated with {len(time_ind)} peaks.")
     hashes = generate_hash(times, freqs, time_ind, freq_ind)
+    print("Number of peaks:", len(time_ind))
 
+    print("Number of hashes:", len(hashes))
+
+    print("First 50 hashes:")
+    print(hashes[:50])
     print(f"Searching the database for {len(hashes)} query fingerprints...")
     match_songs = find_matches(hashes)
     print(f"Found {len(match_songs)} candidate songs.")

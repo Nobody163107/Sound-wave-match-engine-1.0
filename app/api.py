@@ -60,6 +60,11 @@ async def identify_audio(file: UploadFile = File(...)):
                 wav_file,
                 format="wav"
             )
+            print("----------------")
+            print("Input :", temp_file)
+            print("Converted :", wav_file)
+            print("Exists :", os.path.exists(wav_file))
+            print("----------------")
         result = identify_song(wav_file)
         if not result: 
             return {

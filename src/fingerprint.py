@@ -49,7 +49,8 @@ def generate_hash(times, freqs, time_ind, freq_ind):
 
             if MIN_DELTA_TIME <= delta_t_idx <= MAX_DELTA_TIME:
                 actual_delta_t = times[target_time_idx] - actual_time
-                hash_str = f"{int(anchor_freq)}|{int(target_freq)}|{actual_delta_t:.3f}"
+                # hash_str = f"{int(anchor_freq)}|{int(target_freq)}|{actual_delta_t:.3f}"
+                hash_str = f"{int(anchor_freq)}|{int(target_freq)}|{delta_t_idx}"
                 hash_value = hashlib.sha1(hash_str.encode("utf-8")).hexdigest()[:20]
 
                 hashes.append((hash_value, actual_time))
