@@ -10,10 +10,10 @@ const songTitle = document.getElementById("songTitle");
 const artist = document.getElementById("artist");
 const score = document.getElementById("score");
 
-// const API =
-// "https://sound-wave-match-engine-10-production.up.railway.app/identify";
 const API =
-"http://127.0.0.1:8000/identify";
+"https://sound-wave-match-engine-10-production.up.railway.app/identify";
+// const API =
+// "http://127.0.0.1:8000/identify";
 
 
 // ======================================================
