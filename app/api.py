@@ -31,7 +31,8 @@ async def identify_audio(file: UploadFile = File(...)):
     ext = [
     ".mp3",
     ".wav",
-    ".webm"
+    ".webm",
+    ".m4a"
 ]
     file_ext = os.path.splitext(file.filename)[1].lower()
     
@@ -52,19 +53,16 @@ async def identify_audio(file: UploadFile = File(...)):
 
         with open(temp_file, "wb") as buffer: 
             shutil.copyfileobj(file.file, buffer)
-        if file_ext == ".webm":
+        if file_ext in [".webm", ".m4a"]:
 
-            wav_file = temp_file.replace(".webm", ".wav")
+            wav_file = os.path.splitext(temp_file)[0] + ".wav"
 
             AudioSegment.from_file(temp_file).export(
                 wav_file,
                 format="wav"
             )
-            print("----------------")
-            print("Input :", temp_file)
-            print("Converted :", wav_file)
-            print("Exists :", os.path.exists(wav_file))
-            print("----------------")
+
+        temp_file = wav_file
         result = identify_song(wav_file)
         if not result: 
             return {
